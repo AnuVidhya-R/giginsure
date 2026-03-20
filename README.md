@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 #  GigInsure — AI-Powered Parametric Insurance for Delivery Workers
 
 Protects gig delivery workers (Swiggy, Zomato, Blinkit) from income loss caused by rain, pollution, and traffic disruptions using real-time environmental data and AI risk prediction.
@@ -13,7 +13,7 @@ Protects gig delivery workers (Swiggy, Zomato, Blinkit) from income loss caused 
 Protects gig delivery workers (Swiggy, Zomato, Blinkit) from income loss caused by rain, pollution, and traffic disruptions using real-time environmental data and AI risk prediction.
 
 🏗️ Architecture
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
 │  React Frontend │───▶│  Node/Express API │───▶│  MongoDB Atlas  │
 │   (Vercel)      │    │    (Render)       │    │                 │
@@ -28,7 +28,7 @@ Protects gig delivery workers (Swiggy, Zomato, Blinkit) from income loss caused 
               ┌────────────────┼────────────────┐
               ▼                ▼                ▼
        OpenWeather API     WAQI AQI API    TomTom Traffic API
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -38,7 +38,7 @@ Protects gig delivery workers (Swiggy, Zomato, Blinkit) from income loss caused 
 ```
 =======
 📁 Project Structure
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 gig-insurance/
 ├── backend/                  # Node.js + Express API
 │   ├── models/               # MongoDB schemas
@@ -84,7 +84,7 @@ gig-insurance/
     ├── main.py               # FastAPI prediction endpoint
     ├── requirements.txt
     └── Dockerfile
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -119,36 +119,36 @@ OpenWeather	https://openweathermap.org/api	1000 calls/day
 WAQI (AQI)	https://aqicn.org/api/	Free
 TomTom Traffic	https://developer.tomtom.com	2500 calls/day
 3. Backend Setup
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 cd backend
 npm install
 # Edit .env with your credentials
 npm run dev
-<<<<<<< HEAD
+
 ```
 
 ### 4. AI Service Setup
 ```bash
 =======
 4. AI Service Setup
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 cd ai-service
 pip install -r requirements.txt
 python train_model.py        # Train and save model
 uvicorn main:app --reload    # Start on port 8000
-<<<<<<< HEAD
+
 ```
 
 ### 5. Frontend Setup
 ```bash
 =======
 5. Frontend Setup
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 cd frontend
 npm install
 # Edit .env: REACT_APP_API_URL=http://localhost:5000/api
 npm start
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -160,7 +160,7 @@ npm start
 =======
 🔑 Environment Variables
 Backend .env
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 PORT=5000
 MONGO_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/gig_insurance
 JWT_SECRET=your_secret_key
@@ -168,7 +168,7 @@ OPENWEATHER_API_KEY=your_key
 WAQI_API_KEY=your_key
 TOMTOM_API_KEY=your_key
 AI_SERVICE_URL=http://localhost:8000
-<<<<<<< HEAD
+
 ```
 
 ### Frontend `.env`
@@ -285,12 +285,12 @@ Rainfall	> 30 mm/hr
 AQI	> 300
 Traffic Index	> 70% congestion
 💰 Compensation Logic
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 Normal daily income:  ₹600
 Rain day income:      ₹200
 Income loss:          ₹400
 Compensation (50%):   ₹200 → credited to wallet instantly
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -372,7 +372,7 @@ To create an admin account, set is_admin: true directly in MongoDB:
 
 db.workers.updateOne({ email: "admin@email.com" }, { $set: { is_admin: true } })
 🔄 Auto-Payout Flow
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 Every 15 minutes (cron):
   For each city:
     1. Fetch weather, AQI, traffic data
@@ -384,7 +384,7 @@ Every 15 minutes (cron):
        - Check no duplicate claim
        - Credit ₹200 to worker wallet
        - Create claim record
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -471,12 +471,12 @@ Same device ID (device_fingerprint) used by multiple worker accounts
 Same IP address submitting GPS pings for 3+ workers simultaneously
 Cluster of workers all at the exact same GPS coordinate (within 50m) during a claim
 Wallet withdrawal to the same UPI/bank account across multiple worker profiles
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 Fraud Ring Signature:
   ≥ 3 workers share: same IP  OR  same device  OR  same withdrawal account
   AND all filed claims in the same disruption event window
   → Flag entire cluster for manual review
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -555,7 +555,6 @@ Audit log. Every flag, score change, and decision is logged immutably in MongoDB
 Layer 5 — Fraud Ring Takedown
 Once a ring is identified:
 
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
 Ring Confirmed When:
   - ≥ 3 accounts share device/IP/bank
   - All accounts have Trust Score < 40
@@ -566,7 +565,7 @@ Action:
   2. Reverse unverified payouts from last 7 days
   3. Flag phone numbers + UPI IDs in a blocklist (prevent re-registration)
   4. Generate admin alert with full ring graph (who is linked to whom)
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -603,7 +602,7 @@ Claim history	Claim model	Abnormal claim rate
 Wallet withdrawal account	WalletTransaction model	Shared bank/UPI detection
 Worker GPS trail shape	Shift GPS history	Stationary/linear movement
 Summary Flow
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 GPS ping received
        │
        ├─ Mock location flag? ──────────────────► −25 Trust Score
@@ -618,7 +617,7 @@ Claim triggered
        │
        ├─ All checks pass + Score ≥ 70 ─────────► ✅ Auto-pay ₹200
        └─ Ring confirmed ────────────────────────► ❌ Freeze + reverse payouts
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -720,12 +719,12 @@ Ring detection triggers:
 Clusters of users behaving identically across multiple events
 Same pickup/drop points used repeatedly by different accounts
 Same IP or device fingerprint across multiple worker accounts
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 Ring Confirmed:
   ≥ 3 accounts share device / IP / bank
   AND claims overlap on ≥ 2 disruption events
   → Freeze cluster + escalate to admin
-<<<<<<< HEAD
+
 ```
 
 ---
@@ -811,7 +810,7 @@ Not dependent on any single signal → much harder to bypass
 Detects both individual fraud and organized ring attacks
 Combines real-time detection + historical pattern analysis + network intelligence
 Protects honest workers through graduated responses and appeal windows
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
 Detection Stack:
   Real-time GPS checks
        +
@@ -820,7 +819,7 @@ Detection Stack:
   Cross-worker graph analysis
        =
   High fraud detection rate + Low false positives
-<<<<<<< HEAD
+
 ```
 =======
->>>>>>> 66142ad11dcb1002889fb45c2ad1fc3bfd5e8ede
+
